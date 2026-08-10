@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-orbitron: 'Orbitron', sans-serif;
+    --font-space: 'Space Grotesk', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+  }
+
+  body {
+    background-color: #05000D;
+    color: #F8F8FF;
+    overflow-x: hidden;
+    font-family: var(--font-inter);
+    cursor: default;
+  }
+
+  /* Custom Neon Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #05000D;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #16002B;
+    border: 1px solid #7A00FF;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7A00FF;
+    box-shadow: 0 0 10px #00F5FF;
+  }
+}
+
+/* Custom Cyber Background Scanlines */
+.scanlines-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 245, 255, 0.05) 50%,
+    rgba(0, 245, 255, 0.05)
+  );
+  background-size: 100% 4px;
+}
+
+/* Custom Neon Glow Text Utilities */
+.neon-text-cyan {
+  color: #00F5FF;
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.8), 0 0 20px rgba(0, 245, 255, 0.4);
+}
+
+.neon-text-pink {
+  color: #FF00AA;
+  text-shadow: 0 0 10px rgba(255, 0, 170, 0.8), 0 0 20px rgba(255, 0, 170, 0.4);
+}
+
+.neon-text-purple {
+  color: #7A00FF;
+  text-shadow: 0 0 10px rgba(122, 0, 255, 0.8), 0 0 20px rgba(122, 0, 255, 0.4);
+}
