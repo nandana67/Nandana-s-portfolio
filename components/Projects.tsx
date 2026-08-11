@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Layers, Github, ExternalLink, X, Code2, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Layers, Github, ExternalLink, X, Code2, Sparkles, CheckCircle2, ArrowRight, Image as ImageIcon, Bot, Database, Workflow } from 'lucide-react';
 import { MOCK_PROJECTS } from '@/lib/mockData';
 import { ProjectItem } from '@/types';
 
@@ -78,6 +78,12 @@ export default function Projects() {
                   {project.title}
                 </h3>
 
+                {project.tagline && (
+                  <p className="font-space text-sm text-cyber-cyan/90 leading-relaxed">
+                    {project.tagline}
+                  </p>
+                )}
+
                 {/* Short Description */}
                 <p className="font-inter text-xs text-cyber-muted line-clamp-3 leading-relaxed">
                   {project.description}
@@ -138,6 +144,33 @@ export default function Projects() {
               </p>
             </div>
 
+            {selectedProject.problem && selectedProject.solution && (
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl bg-black/20 border border-cyber-pink/30 space-y-2">
+                  <h4 className="font-orbitron font-bold text-xs text-cyber-pink uppercase tracking-wider">THE PROBLEM</h4>
+                  <p className="font-inter text-xs text-cyber-muted leading-relaxed">{selectedProject.problem}</p>
+                </div>
+                <div className="p-4 rounded-xl bg-black/20 border border-cyber-cyan/30 space-y-2">
+                  <h4 className="font-orbitron font-bold text-xs text-cyber-cyan uppercase tracking-wider">THE SOLUTION</h4>
+                  <p className="font-inter text-xs text-cyber-muted leading-relaxed">{selectedProject.solution}</p>
+                </div>
+              </div>
+            )}
+
+            {selectedProject.features && (
+              <div className="space-y-3">
+                <h4 className="font-orbitron font-bold text-sm text-cyber-cyan uppercase tracking-wider">KEY CAPABILITIES</h4>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {selectedProject.features.map((feature) => (
+                    <div key={feature} className="group/feature flex items-start gap-3 p-3 rounded-xl bg-black/20 border border-cyber-purple-electric/30 hover:border-cyber-cyan/70 transition-colors">
+                      <CheckCircle2 className="w-4 h-4 text-cyber-green shrink-0 mt-0.5" />
+                      <span className="font-inter text-xs text-cyber-text/90 leading-relaxed">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Technology Stack Grid */}
             <div className="space-y-2">
               <h4 className="font-orbitron font-bold text-xs text-cyber-muted uppercase tracking-wider">
@@ -155,6 +188,56 @@ export default function Projects() {
               </div>
             </div>
 
+            {selectedProject.stackGroups && (
+              <div className="grid sm:grid-cols-2 gap-3">
+                {selectedProject.stackGroups.map((group) => (
+                  <div key={group.label} className="p-4 rounded-xl bg-black/20 border border-cyber-purple-electric/30 space-y-3">
+                    <div className="flex items-center gap-2 font-orbitron font-bold text-xs text-cyber-pink uppercase tracking-wider">
+                      {group.label === 'AI / ML' ? <Bot className="w-4 h-4" /> : group.label === 'Database' ? <Database className="w-4 h-4" /> : <Code2 className="w-4 h-4" />}
+                      <span>{group.label}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.items.map((item) => <span key={item} className="px-2 py-1 rounded-md bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan font-mono text-[10px]">{item}</span>)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {selectedProject.workflow && (
+              <div className="space-y-3">
+                <h4 className="font-orbitron font-bold text-sm text-cyber-cyan uppercase tracking-wider flex items-center gap-2"><Workflow className="w-4 h-4" /> SYSTEM WORKFLOW</h4>
+                <div className="flex flex-wrap items-center gap-2">
+                  {selectedProject.workflow.map((step, index) => (
+                    <React.Fragment key={step}>
+                      <div className="px-3 py-2 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/40 text-cyber-text font-mono text-[10px] hover:bg-cyber-cyan/20 transition-colors">{step}</div>
+                      {index < selectedProject.workflow!.length - 1 && <ArrowRight className="w-4 h-4 text-cyber-pink hidden sm:block" />}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {selectedProject.contribution && (
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl border border-cyber-purple-electric/30 bg-black/20 space-y-2">
+                  <h4 className="font-orbitron font-bold text-xs text-cyber-pink uppercase tracking-wider">MY CONTRIBUTION</h4>
+                  <p className="font-inter text-xs text-cyber-muted leading-relaxed">{selectedProject.contribution}</p>
+                </div>
+                <div className="p-4 rounded-xl border border-cyber-purple-electric/30 bg-black/20 space-y-2">
+                  <h4 className="font-orbitron font-bold text-xs text-cyber-cyan uppercase tracking-wider">PROJECT OUTCOME</h4>
+                  <p className="font-inter text-xs text-cyber-muted leading-relaxed">{selectedProject.outcome}</p>
+                </div>
+              </div>
+            )}
+
+            {selectedProject.galleryLabel && (
+              <div className="rounded-xl border border-dashed border-cyber-cyan/40 bg-cyber-cyan/5 p-8 text-center space-y-3">
+                <ImageIcon className="w-8 h-8 mx-auto text-cyber-cyan/70" />
+                <p className="font-mono text-xs text-cyber-muted">{selectedProject.galleryLabel}</p>
+              </div>
+            )}
+
             {/* Modal Actions */}
             <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-cyber-purple-electric/40">
               {selectedProject.githubUrl && (
@@ -167,6 +250,13 @@ export default function Projects() {
                   <Github className="w-4 h-4" />
                   <span>VIEW REPOSITORY</span>
                 </a>
+              )}
+
+              {!selectedProject.githubUrl && (
+                <button type="button" disabled className="flex items-center space-x-2 px-5 py-2.5 rounded-xl font-orbitron font-bold text-xs bg-cyber-purple-deep/60 border border-cyber-purple-electric/50 text-cyber-muted cursor-not-allowed">
+                  <Github className="w-4 h-4" />
+                  <span>GITHUB LINK PENDING</span>
+                </button>
               )}
 
               {selectedProject.liveUrl && selectedProject.liveUrl !== '#' && (

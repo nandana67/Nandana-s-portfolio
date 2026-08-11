@@ -9,6 +9,15 @@ export interface ProjectItem {
   featured?: boolean;
   tags: string[];
   createdAt?: string;
+  tagline?: string;
+  problem?: string;
+  solution?: string;
+  features?: string[];
+  stackGroups?: { label: string; items: string[] }[];
+  workflow?: string[];
+  contribution?: string;
+  outcome?: string;
+  galleryLabel?: string;
 }
 
 export interface SkillItem {

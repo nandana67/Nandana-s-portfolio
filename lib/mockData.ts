@@ -76,16 +76,47 @@ export const MOCK_PROJECTS: ProjectItem[] = [
     createdAt: "2026-02-01"
   },
   {
-    id: "proj-sqrock-solutions",
-    title: "SQRock IT Solutions Client Platform",
-    description: "Client-facing responsive web application developed during internship at SQRock IT Solutions. Includes high-performance interactive UI modules, automated client workflows, and cloud database integration.",
-    category: "Web Development",
-    image: "/images/projects/sqrock.jpg",
-    githubUrl: "https://github.com/nandana67/sqrock-client-platform",
-    liveUrl: "#",
-    featured: false,
-    tags: ["TypeScript", "Next.js", "Tailwind CSS", "MySQL", "Framer Motion"],
-    createdAt: "2025-10-05"
+    id: "proj-government-scheme-recommendation",
+    title: "Agentic AI Powered Government Scheme Recommendation",
+    description: "An AI-powered government scheme recommendation and guidance platform that helps citizens discover welfare schemes based on their personal profiles and eligibility.",
+    category: "AI & ML",
+    image: "",
+    featured: true,
+    tags: ["Python", "Flask", "MySQL", "RAG", "LLM", "Vector Search"],
+    tagline: "Making public welfare discovery more personal, understandable, and accessible.",
+    problem: "Citizens often struggle to identify suitable government schemes because information is scattered across multiple portals, eligibility criteria can be difficult to understand, and language or digital-literacy barriers make online applications challenging.",
+    solution: "The platform centralizes scheme information and provides personalized recommendations, eligibility verification, conversational assistance, and guided application support in one user-friendly web experience.",
+    features: [
+      "Personalized government scheme recommendations",
+      "Eligibility verification and matching",
+      "Retrieval-Augmented Generation (RAG)",
+      "Large Language Model (LLM) integration",
+      "Vector-based semantic search",
+      "AI chatbot for conversational assistance",
+      "Multilingual assistance",
+      "Application and document guidance",
+      "Scheme information retrieval",
+      "Deadline notification support"
+    ],
+    stackGroups: [
+      { label: "Frontend", items: ["HTML", "CSS", "JavaScript"] },
+      { label: "Backend", items: ["Python", "Flask"] },
+      { label: "Database", items: ["MySQL"] },
+      { label: "AI / ML", items: ["LLMs", "RAG", "NLP", "Vector Search", "Recommendation Engine", "Eligibility Matching"] }
+    ],
+    workflow: [
+      "Personal profile or query",
+      "Eligibility analysis",
+      "RAG retrieval",
+      "Vector search",
+      "LLM processing",
+      "Recommendation engine",
+      "AI chatbot guidance"
+    ],
+    contribution: "Worked in an AI, backend, and project-development role by designing the recommendation workflow, integrating RAG and LLM-based processing, implementing eligibility matching, connecting the backend with the database, and developing the web-based interaction flow.",
+    outcome: "Designed to reduce the time and effort required to search for government welfare schemes, improve awareness and accessibility, provide personalized recommendations, and simplify the process of understanding eligibility and applications.",
+    galleryLabel: "Project screenshots and demo views will be added here.",
+    createdAt: "2026-08-01"
   }
 ];
 
@@ -127,8 +158,8 @@ export const MOCK_EXPERIENCES: ExperienceItem[] = [
     company: "BEML Limited",
     role: "Software Development Intern",
     location: "Mysore, Karnataka",
-    startDate: "Current Internship",
-    endDate: "Present",
+    startDate: "July",
+    endDate: "August",
     description: "Assisting in designing and engineering a full enterprise web application for BEML Limited. Responsibilities include building responsive UI components, developing Python backend services, integrating frontend modules with backend REST endpoints, and optimizing SQLite data workflows.",
     technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "SQLite", "Python (Backend)"],
     achievements: [
@@ -147,7 +178,7 @@ export const MOCK_EDUCATION: EducationItem[] = [
     field: "Computer Science & Engineering (Specialization in AI & ML)",
     startYear: "July 2023",
     endYear: "2027 (Expected)",
-    cgpa: "Pursuing",
+    cgpa: "9 CGPA",
     description: "Affiliated with VTU. Specialized coursework in Data Structures & Algorithms, Artificial Intelligence, Machine Learning, Computer Vision, Database Management Systems, and Web Engineering."
   }
 ];
